@@ -1,0 +1,5 @@
+import { useState } from "react";
+import { Logo } from "./Logo";
+import { PAGES } from "../data";
+
+export const Nav=({page})=>{const[o,so]=useState(false);return (<header className="sticky top-0 z-50" style={{background:"rgba(4,10,28,.8)",backdropFilter:"blur(16px)",borderBottom:"1px solid var(--bd)",paddingTop:"env(safe-area-inset-top,0px)"}}><div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between"><a href="#home" style={{textDecoration:"none",color:"inherit"}}><Logo/></a><nav className="hidden md:flex gap-8">{PAGES.map(([k,l])=>(<a key={k} href={"#"+k} className={"navl "+(page===k?"on":"")}>{l}</a>))}</nav><a href="#contact" className="btn btn-p hidden md:inline-flex">Hire Me</a><button className="md:hidden btn" aria-label="Menu" onClick={()=>so(!o)}>{o?"Close":"Menu"}</button></div>{o&&(<div className="md:hidden px-5 pb-5 grid grid-cols-2 gap-2">{PAGES.map(([k,l])=>(<a key={k} href={"#"+k} className="btn justify-center" onClick={()=>so(false)}>{l}</a>))}</div>)}</header>)};

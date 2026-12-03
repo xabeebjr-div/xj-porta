@@ -1,0 +1,5 @@
+import { IBox } from "../components/Icons";
+import { SectionHead } from "../components/SectionHead";
+import { WHY } from "../data";
+
+export const Why=()=>(<section className="sec"><SectionHead k="Value Proposition" t="Why Work With Me" d="What you can expect when I join your team."/><div className="grid md:grid-cols-3 gap-6">{WHY.map(([i,t,d],n)=>(<div key={t} className="glass p-7"><div className="flex items-center justify-between"><IBox n={i}/><span className="mu text-xs" style={{fontFamily:"JetBrains Mono,monospace"}}>0{n+1}</span></div><h3 className="font-semibold text-lg mt-5">{t}</h3><p className="mu text-sm mt-2">{d}</p></div>))}<div className="glass p-7 flex flex-col justify-between" style={{background:"linear-gradient(135deg,rgba(56,189,248,.16),rgba(99,102,241,.16))"}}><div><h3 className="font-semibold text-lg">Hiring or have an opportunity?</h3><p className="mu text-sm mt-2">Send me a message and I will get back to you quickly.</p></div><a className="btn btn-p mt-6 justify-center" href="#contact">Get in touch</a></div></div></section>);

@@ -1,0 +1,7 @@
+import { Icon } from "../components/Icons";
+import { Mock } from "../components/Mockups";
+import { SectionHead } from "../components/SectionHead";
+import { CFG } from "../config";
+import { WORK } from "../data";
+
+export const Work=()=>(<section className="sec"><SectionHead k="Case Studies" t="Selected Work" d="Selected builds that show how I structure and engineer applications."/><div className="flex flex-col gap-8">{WORK.map((w,i)=>(<article key={w.t} className="glass p-5 grid lg:grid-cols-12 gap-8 items-center"><div className={"lg:col-span-7 im "+(i%2?"lg:order-2":"")}><Mock k={w.k}/></div><div className="lg:col-span-5 p-2"><div className="eyebrow">Case study 0{i+1}</div><h3 className="text-2xl font-bold mt-3">{w.t}</h3><p className="mu mt-2">{w.d}</p><div className="grid grid-cols-2 gap-6 mt-6"><div><h4 className="text-xs uppercase tracking-widest" style={{color:"var(--ac)"}}>Architecture</h4><ul className="mt-2 mu text-sm list-disc pl-4">{w.h.map(h=>(<li key={h}>{h}</li>))}</ul></div><div><h4 className="text-xs uppercase tracking-widest" style={{color:"var(--ac)"}}>Features</h4><ul className="mt-2 mu text-sm list-disc pl-4">{w.f.map(h=>(<li key={h}>{h}</li>))}</ul></div></div><div className="flex gap-2 mt-7 flex-wrap"><a href="#contact" className="btn btn-p">Discuss This Project</a><a className="btn" href={CFG.github} target="_blank" rel="noopener"><Icon n="gh" s={16}/> Code</a></div></div></article>))}</div></section>);

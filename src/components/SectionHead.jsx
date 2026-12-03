@@ -1,0 +1,1 @@
+export const SectionHead=({k,t,d,a})=>(<div className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-5 fade"><div className="max-w-2xl"><div className="eyebrow">{k}</div><h2 className="text-3xl md:text-4xl mt-3">{t}</h2>{d&&(<p className="mu mt-3">{d}</p>)}</div>{a||null}</div>);
